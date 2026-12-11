@@ -26,15 +26,50 @@
 
     <meta property="twitter:card" content="summary_large_image" />
 
-    {% if page.permalink %}
-        <meta property="og:url" content="{{page.permalink}}" />
-        <meta property="twitter:url" content="{{page.permalink}}" />
+    {% if current_url %}
+        <meta property="og:url" content="{{current_url}}" />
+        <meta property="twitter:url" content="{{current_url}}" />
     {% else %}
         <meta property="og:url" content="{{get_url(path="/")}}" />
         <meta property="twitter:url" content="{{get_url(path="/")}}" />
     {% endif %}
 
-    <meta property="twitter:image" content="{{get_url(path="images/box.webp", trailing_slash=false)}}" />
-    <meta property="og:image" content="{{get_url(path="images/box.webp", trailing_slash=false)}}" og:image:width="2000" og:image:height="2000" />
+    {% set fallback_image = get_url(path="images/box.webp", trailing_slash=false) %}
+    <meta property="twitter:image" content="{{fallback_image}}" />
+    {# keep the shared image available when running Zola without the generator #}
+    {% if current_url %}
+        {% if page %}
+            {% set card_content = page %}
+        {% elif section %}
+            {% set card_content = section %}
+        {% endif %}
+        {% if term %}
+            {% set card_title = term.name %}
+        {% elif taxonomy %}
+            {% set card_title = taxonomy.name | capitalize %}
+        {% elif card_content.title %}
+            {% set card_title = card_content.title %}
+        {% else %}
+            {% set card_title = config.extra.site_name %}
+        {% endif %}
+        {% set card_subtitle = "" %}
+        {% if card_content.extra.card_subtitle is defined %}
+            {% set card_subtitle = card_content.extra.card_subtitle %}
+        {% elif card_content.description %}
+            {% set card_subtitle = card_content.description %}
+        {% endif %}
+        {% set card_date = "" %}
+        {% if page.date %}
+            {% set card_date = page.date | date(format="%b %-d, %Y") %}
+        {% endif %}
+        <meta property="og:image" content="{{fallback_image}}"
+            data-card-url="{{get_url(path=current_path ~ "social-card.png", trailing_slash=false)}}"
+            data-card-title="{{card_title}}"
+            data-card-subtitle="{{card_subtitle}}"
+            data-card-date="{{card_date}}"
+            data-card-site="{{config.extra.card_site}}" />
+    {% else %}
+        <meta property="og:image" content="{{fallback_image}}" />
+    {% endif %}
 
 {% endmacro %}
