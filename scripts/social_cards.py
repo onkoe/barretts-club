@@ -130,10 +130,11 @@ def fit_title(title: str) -> tuple[ImageFont.FreeTypeFont, list[str]]:
     for size in (88, 80, 72, 64, 56):
         font = load_font(LORA, size)
         lines = wrap_text(title, font, BODY_WIDTH)
-        if len(lines) <= 3 and all(
-            font.getlength(line) <= BODY_WIDTH for line in lines
-        ):
-            return font, lines
+        if len(lines) > 3 or any(font.getlength(line) > BODY_WIDTH for line in lines):
+            continue
+        if len(lines) == 3 and " " not in lines[-1]:
+            continue
+        return font, lines
 
     font = load_font(LORA, 48)
     lines = wrap_text(title, font, BODY_WIDTH)
