@@ -4,6 +4,8 @@ description = "There's four types of Android ROMs. Why can't we have one?"
 date = 2024-01-18
 [taxonomies]
 tags = ["android", "lineage", "rant"]
+[extra]
+card_subtitle = "Four takes on Android ROMs: freedom, privacy, security, and habit."
 +++
 
 Over the years, I've used a variety of Android distributions.

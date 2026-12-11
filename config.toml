@@ -31,6 +31,7 @@ render_emoji = true # ex. :smile: --> 😄
 # Put all your custom variables here
 [extra]
 site_name = "Barrett's Club"       # change to your site's name
+card_site = "barretts.club"        # site name in the social card footer
 site_desc = "Welcome to the Club!" # a little slogan or something idk
 favicon = "svg/box.svg"            # use an svg please! leave blank if no favicon
 author = "Barrett"                 # put your name here!
